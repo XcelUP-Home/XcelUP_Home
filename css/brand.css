@@ -1,0 +1,140 @@
+/* XcelUP brand tokens and shared logo / video styles */
+:root {
+  --navy: #06182C;
+  --shadow-blue: #063663;
+  --brand-blue: #0C5CA0;
+  --mid-blue: #1C78BC;
+  --accent-orange: #FF8A1F;
+  --accent-orange-hover: #EE7510;
+  --white: #FFFFFF;
+  --bg: #F4F7FB;
+  --card: #FFFFFF;
+  --dark: #06182C;
+  --sub: #3D4F61;
+  --muted: #4A5D70;
+  --border: rgba(6, 24, 44, 0.10);
+  --bh: rgba(6, 24, 44, 0.20);
+  --accent: #0C5CA0;
+  --accent2: #0C5CA0;
+  --as: #E8F1F8;
+  --es: #E7F3EA;
+  --indigo: #0C5CA0;
+  --is: #E8F1F8;
+  --ring: #D5E0EA;
+  --cta: #FF8A1F;
+  --cta-text: #06182C;
+}
+
+[data-theme="dark"] {
+  --bg: #06182C;
+  --card: #0A243D;
+  --dark: #F4F7FB;
+  --sub: #C5D2DE;
+  --muted: #9BB0C2;
+  --border: rgba(244, 247, 251, 0.10);
+  --bh: rgba(244, 247, 251, 0.20);
+  --ring: #16324C;
+  --as: rgba(12, 92, 160, 0.22);
+  --is: rgba(12, 92, 160, 0.22);
+}
+
+.brand-lockup {
+  height: 34px;
+  width: auto;
+  display: block;
+  border-radius: 0 !important;
+}
+
+.logo .brand-lockup,
+.site-nav-brand .brand-lockup,
+.site-foot-logo .brand-lockup {
+  height: 34px;
+  width: auto;
+}
+
+.logo-on-dark { display: none; }
+[data-theme="dark"] .logo-on-light { display: none; }
+[data-theme="dark"] .logo-on-dark { display: block; }
+
+.site-foot-logo .brand-lockup { height: 36px; }
+
+.phone-app-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.watch { padding: 0 0 100px; }
+.watch-player {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--navy);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(6, 24, 44, 0.16);
+  border: 1px solid var(--border);
+}
+.watch-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--navy);
+}
+.watch-meta {
+  text-align: center;
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .brand-lockup,
+  .logo .brand-lockup,
+  .site-nav-brand .brand-lockup { height: 28px; }
+  .watch { padding: 0 0 64px; }
+  .watch-player { border-radius: 14px; }
+}
+
+@media (max-width: 480px) {
+  .brand-lockup,
+  .logo .brand-lockup,
+  .site-nav-brand .brand-lockup { height: 26px; }
+}
+
+/* Primary CTAs: orange fill, navy label for WCAG AA */
+.btn-l,
+.nbp,
+.site-nav-cta,
+.cta-btn:not(.cta-btn-outline),
+.role-apply,
+.form-submit,
+.culture-card a {
+  background: var(--accent-orange) !important;
+  color: var(--navy) !important;
+  border-color: transparent;
+}
+.btn-l:hover,
+.nbp:hover,
+.site-nav-cta:hover,
+.cta-btn:not(.cta-btn-outline):hover,
+.role-apply:hover,
+.form-submit:hover,
+.culture-card a:hover {
+  background: var(--accent-orange-hover) !important;
+  color: var(--navy) !important;
+}
+.fcta-acts .btn-l {
+  background: var(--white) !important;
+  color: var(--navy) !important;
+}
+.btn-o:hover,
+.s-btn:hover {
+  border-color: var(--brand-blue);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}

@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#06182C">
+    <link rel="stylesheet" href="/css/brand.css">
   <title>Careers - XcelUP</title>
-  <link rel="icon" type="image/png" href="/images/XcelUP.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-    ::selection { background:#FEF3C7; color:#1C1917; }
+    ::selection { background:#E8F1F8; color:#06182C; }
     ::-webkit-scrollbar { width:6px; }
     ::-webkit-scrollbar-track { background:transparent; }
     ::-webkit-scrollbar-thumb { background:rgba(168,162,158,.3); border-radius:3px; }
@@ -19,8 +26,8 @@
 
     body {
       font-family:'Bricolage Grotesque',-apple-system,sans-serif;
-      background:#F5F0EB;
-      color:#1C1917;
+      background:#F4F7FB;
+      color:#06182C;
       line-height:1.6;
     }
 
@@ -33,18 +40,18 @@
     }
     .careers-hero-badge {
       display:inline-flex; align-items:center; gap:5px;
-      padding:4px 12px; background:rgba(180,83,9,.06); border:1px solid rgba(180,83,9,.12);
-      border-radius:999px; font-size:.65rem; font-weight:700; color:#B45309;
+      padding:4px 12px; background:rgba(12,92,160,.07); border:1px solid rgba(12,92,160,.12);
+      border-radius:999px; font-size:.65rem; font-weight:700; color:#0C5CA0;
       letter-spacing:.05em; text-transform:uppercase; margin-bottom:14px;
     }
     .careers-hero h1 {
       font-family:'Newsreader',Georgia,serif;
       font-size:clamp(1.6rem,3.5vw,2.2rem);
-      font-weight:700; color:#1C1917; margin-bottom:.5rem; line-height:1.2;
+      font-weight:700; color:#06182C; margin-bottom:.5rem; line-height:1.2;
     }
-    .careers-hero h1 span { color:#B45309; }
+    .careers-hero h1 span { color:#0C5CA0; }
     .careers-hero p {
-      font-size:.9rem; color:#78716C; max-width:520px; margin:0 auto 1.5rem;
+      font-size:.9rem; color:#3D4F61; max-width:520px; margin:0 auto 1.5rem;
     }
 
     /* ── Mission strip ── */
@@ -53,7 +60,7 @@
       margin-bottom:2.5rem;
     }
     .mission-item {
-      background:#fff; border:1px solid rgba(28,25,23,.06); border-radius:12px;
+      background:#fff; border:1px solid rgba(6,24,44,.08); border-radius:12px;
       padding:16px; text-align:center;
     }
     .mission-icon {
@@ -62,16 +69,16 @@
       margin:0 auto 8px; font-size:.85rem; color:#fff;
     }
     .mission-item h4 { font-size:.8rem; font-weight:700; margin-bottom:2px; }
-    .mission-item p { font-size:.72rem; color:#78716C; }
+    .mission-item p { font-size:.72rem; color:#3D4F61; }
 
     /* ── Why XcelUP ── */
     .why-section { margin-bottom:2.5rem; }
     .section-label {
       font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
-      color:#B45309; margin-bottom:.75rem;
+      color:#0C5CA0; margin-bottom:.75rem;
       display:flex; align-items:center; gap:6px;
     }
-    .section-label::after { content:''; flex:1; height:1px; background:#E7E1D9; }
+    .section-label::after { content:''; flex:1; height:1px; background:#D5E0EA; }
     .section-title {
       font-family:'Newsreader',Georgia,serif;
       font-size:1.25rem; font-weight:700; margin-bottom:1rem;
@@ -80,77 +87,77 @@
       display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
     }
     .why-card {
-      background:#fff; border:1px solid rgba(28,25,23,.06); border-radius:12px;
+      background:#fff; border:1px solid rgba(6,24,44,.08); border-radius:12px;
       padding:16px; transition:all .2s;
     }
-    .why-card:hover { border-color:rgba(180,83,9,.15); box-shadow:0 2px 12px rgba(0,0,0,.04); transform:translateY(-1px); }
+    .why-card:hover { border-color:rgba(12,92,160,.15); box-shadow:0 2px 12px rgba(0,0,0,.04); transform:translateY(-1px); }
     .why-card-icon {
       width:32px; height:32px; border-radius:8px;
       display:flex; align-items:center; justify-content:center;
       font-size:.8rem; color:#fff; margin-bottom:10px;
     }
     .why-card h4 { font-family:'Newsreader',Georgia,serif; font-size:.88rem; font-weight:700; margin-bottom:3px; }
-    .why-card p { font-size:.75rem; color:#78716C; line-height:1.5; }
+    .why-card p { font-size:.75rem; color:#3D4F61; line-height:1.5; }
 
     /* ── Open Roles ── */
     .roles-section { margin-bottom:2.5rem; }
     .role-card {
-      background:#fff; border:1px solid rgba(28,25,23,.06); border-radius:14px;
+      background:#fff; border:1px solid rgba(6,24,44,.08); border-radius:14px;
       padding:20px 22px; margin-bottom:10px; display:flex; align-items:flex-start;
       justify-content:space-between; gap:16px; transition:all .2s;
     }
-    .role-card:hover { border-color:rgba(180,83,9,.2); box-shadow:0 2px 12px rgba(0,0,0,.04); }
+    .role-card:hover { border-color:rgba(12,92,160,.20); box-shadow:0 2px 12px rgba(0,0,0,.04); }
     .role-info { flex:1; }
     .role-badges { display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
     .role-badge {
       font-size:.6rem; font-weight:700; padding:2px 8px; border-radius:4px;
       text-transform:uppercase; letter-spacing:.04em;
     }
-    .role-badge-type { background:#FEF3C7; color:#B45309; }
+    .role-badge-type { background:#E8F1F8; color:#0C5CA0; }
     .role-badge-loc { background:rgba(5,150,105,.06); color:#059669; }
     .role-title { font-family:'Newsreader',Georgia,serif; font-size:1rem; font-weight:700; margin-bottom:4px; }
-    .role-desc { font-size:.78rem; color:#78716C; line-height:1.5; }
+    .role-desc { font-size:.78rem; color:#3D4F61; line-height:1.5; }
     .role-apply {
       display:flex; align-items:center; gap:5px;
-      padding:8px 16px; background:#1C1917; color:#F5F0EB; border:none; border-radius:8px;
+      padding:8px 16px; background:#06182C; color:#F4F7FB; border:none; border-radius:8px;
       font-family:inherit; font-size:.75rem; font-weight:600; cursor:pointer;
       text-decoration:none; white-space:nowrap; transition:all .2s; flex-shrink:0;
     }
-    .role-apply:hover { background:#292524; transform:translateY(-1px); }
+    .role-apply:hover { background:#0A243D; transform:translateY(-1px); }
 
     /* ── Culture ── */
     .culture-section { margin-bottom:2.5rem; }
     .culture-card {
-      background:linear-gradient(135deg,#1C1917 0%,#292524 100%);
-      border-radius:16px; padding:2rem 2.5rem; color:#F5F0EB;
+      background:linear-gradient(135deg,#06182C 0%,#0A243D 100%);
+      border-radius:16px; padding:2rem 2.5rem; color:#F4F7FB;
       display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; align-items:center;
     }
     .culture-card h3 {
       font-family:'Newsreader',Georgia,serif;
-      font-size:1.3rem; font-weight:700; margin-bottom:.5rem; color:#F5F0EB;
+      font-size:1.3rem; font-weight:700; margin-bottom:.5rem; color:#F4F7FB;
     }
-    .culture-card p { font-size:.85rem; color:rgba(245,240,235,.6); line-height:1.6; margin-bottom:1rem; }
+    .culture-card p { font-size:.85rem; color:rgba(244,247,251,.72); line-height:1.6; margin-bottom:1rem; }
     .culture-card a {
       display:inline-flex; align-items:center; gap:5px;
-      padding:8px 18px; background:#B45309; color:#fff; border-radius:8px;
+      padding:8px 18px; background:#0C5CA0; color:#fff; border-radius:8px;
       font-size:.8rem; font-weight:600; text-decoration:none; transition:all .2s;
     }
-    .culture-card a:hover { background:#D97706; }
+    .culture-card a:hover { background:#1C78BC; }
     .culture-values { display:flex; flex-direction:column; gap:8px; }
     .culture-value {
       display:flex; align-items:center; gap:8px;
       padding:10px 14px; background:rgba(255,255,255,.06); border-radius:10px;
       border:1px solid rgba(255,255,255,.08); font-size:.78rem; font-weight:600;
     }
-    .culture-value i { color:#B45309; font-size:.7rem; width:16px; text-align:center; }
+    .culture-value i { color:#0C5CA0; font-size:.7rem; width:16px; text-align:center; }
 
     /* ── No openings fallback ── */
     .no-roles {
       text-align:center; padding:2rem; background:#fff;
-      border:1px dashed #E7E1D9; border-radius:14px;
+      border:1px dashed #D5E0EA; border-radius:14px;
     }
-    .no-roles p { font-size:.85rem; color:#78716C; }
-    .no-roles a { color:#B45309; font-weight:600; text-decoration:none; }
+    .no-roles p { font-size:.85rem; color:#3D4F61; }
+    .no-roles a { color:#0C5CA0; font-weight:600; text-decoration:none; }
 
     @media (max-width:768px) {
       .careers-container { padding:0 1.25rem; }
@@ -166,36 +173,36 @@
 
 <!-- ═══ STATIC HEADER WITH SCROLL LINKS + BACK BUTTON (sub-pages only) ═══ -->
 <style>
-  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg,#F5F0EB);border-bottom:1px solid rgba(28,25,23,.08);font-family:'Bricolage Grotesque',-apple-system,sans-serif;transition:all .35s cubic-bezier(.22,1,.36,1)}
-  .site-nav.scrolled{background:rgba(245,240,235,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(28,25,23,.18)}
+  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg,#F4F7FB);border-bottom:1px solid rgba(6,24,44,.10);font-family:'Bricolage Grotesque',-apple-system,sans-serif;transition:all .35s cubic-bezier(.22,1,.36,1)}
+  .site-nav.scrolled{background:rgba(244,247,251,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(6,24,44,.20)}
   .site-nav-in{max-width:1320px;margin:0 auto;padding:0 48px;height:56px;display:flex;align-items:center;gap:4px}
 .site-nav-brand{margin-right:auto}
-.site-nav-brand{display:flex;align-items:center;gap:8px;color:#1C1917;text-decoration:none;flex-shrink:0;font-weight:700;font-size:15px}
-  .site-nav-brand img{height:28px;width:28px;border-radius:8px}
+.site-nav-brand{display:flex;align-items:center;gap:8px;color:#06182C;text-decoration:none;flex-shrink:0;font-weight:700;font-size:15px}
+  .site-nav-brand img.brand-lockup{height:34px;width:auto;border-radius:0}
   .site-nav-logo{display:flex;flex-direction:column;justify-content:center;gap:1px}
   .site-nav-logo .name{display:flex;align-items:center;gap:8px}
-  .site-nav-logo .patent{font-size:10px;color:#A8A29E;font-weight:500}
-  .site-nav-logo .tag{font-size:10px;font-weight:600;color:#78716C;line-height:1.2;letter-spacing:.1px;white-space:nowrap}
+  .site-nav-logo .patent{font-size:10px;color:#4A5D70;font-weight:500}
+  .site-nav-logo .tag{font-size:10px;font-weight:600;color:#3D4F61;line-height:1.2;letter-spacing:.1px;white-space:nowrap}
   .site-nav-mid{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600}
-  .site-nav-mid a{color:#78716C;padding:6px 12px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
-  .site-nav-mid a:hover{color:#1C1917;border-color:rgba(28,25,23,.08);background:rgba(28,25,23,.02)}
+  .site-nav-mid a{color:#3D4F61;padding:6px 12px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+  .site-nav-mid a:hover{color:#06182C;border-color:rgba(6,24,44,.10);background:rgba(6,24,44,.03)}
   .site-nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;font-weight:600}
-  .site-nav-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid rgba(28,25,23,.08);color:#78716C;background:transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:inherit;cursor:pointer;font-size:12px;font-weight:600}
-  .site-nav-back:hover{color:#1C1917;border-color:rgba(28,25,23,.18);background:rgba(28,25,23,.02)}
+  .site-nav-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid rgba(6,24,44,.10);color:#3D4F61;background:transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:inherit;cursor:pointer;font-size:12px;font-weight:600}
+  .site-nav-back:hover{color:#06182C;border-color:rgba(6,24,44,.20);background:rgba(6,24,44,.03)}
   .site-nav-back i{font-size:10px}
-  .site-nav-cta{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;color:#fff;background:#1C1917;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(28,25,23,.12)}
+  .site-nav-cta{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;color:#fff;background:#06182C;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(6,24,44,.14)}
   .site-nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
-  .site-nav-burger{display:none;background:none;border:none;font-size:1.25rem;color:#1C1917;cursor:pointer;padding:.5rem;border-radius:8px}
+  .site-nav-burger{display:none;background:none;border:none;font-size:1.25rem;color:#06182C;cursor:pointer;padding:.5rem;border-radius:8px}
   @media(max-width:900px){
     .site-nav-in{padding:0 24px}
     .site-nav-logo .tag{display:none}
     .site-nav-mid{display:none}
     .site-nav-right{display:none}
-    .site-nav-mobile{display:none;position:absolute;top:56px;left:0;right:0;background:#F5F0EB;flex-direction:column;padding:24px;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.1);border-top:1px solid rgba(28,25,23,.08);border-radius:0 0 16px 16px}
+    .site-nav-mobile{display:none;position:absolute;top:56px;left:0;right:0;background:#F4F7FB;flex-direction:column;padding:24px;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.1);border-top:1px solid rgba(6,24,44,.10);border-radius:0 0 16px 16px}
     .site-nav-mobile.open{display:flex}
-    .site-nav-mobile a{color:#78716C;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px}
-    .site-nav-mobile a:hover{color:#1C1917;background:rgba(28,25,23,.04)}
-    .site-nav-mobile .site-nav-cta{background:#1C1917;color:#fff !important;text-align:center;box-shadow:0 2px 6px rgba(28,25,23,.12)}
+    .site-nav-mobile a{color:#3D4F61;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px}
+    .site-nav-mobile a:hover{color:#06182C;background:rgba(6,24,44,.05)}
+    .site-nav-mobile .site-nav-cta{background:#06182C;color:#fff !important;text-align:center;box-shadow:0 2px 6px rgba(6,24,44,.14)}
     .site-nav-burger{display:block}
   }
   @media(min-width:901px){.site-nav-mobile{display:none !important}}
@@ -205,9 +212,9 @@
 <nav class="site-nav" id="siteNav">
   <div class="site-nav-in">
     <a href="/" class="site-nav-brand">
-      <img src="/images/XcelUP.png" alt="XcelUP logo">
+<img class="brand-lockup" src="/images/brand/xcelup-lockup-horizontal-color.svg" alt="XcelUP logo">
       <div class="site-nav-logo">
-        <span class="name">XcelUP <span class="patent">Patent Pending</span></span>
+        <span class="name"><span class="patent">Patent Pending</span></span>
         <span class="tag">Innovation is no longer the bottleneck. Adoption is.&trade;</span>
       </div>
     </a>
@@ -276,7 +283,7 @@
   <!-- Mission strip -->
   <div class="mission-strip">
     <div class="mission-item">
-      <div class="mission-icon" style="background:linear-gradient(135deg,#B45309,#D97706);"><i class="fas fa-brain"></i></div>
+      <div class="mission-icon" style="background:linear-gradient(135deg,#0C5CA0,#1C78BC);"><i class="fas fa-brain"></i></div>
       <h4>AI-First</h4>
       <p>Cutting-edge AI powering personalized learning at scale</p>
     </div>
@@ -286,7 +293,7 @@
       <p>Organizations across industries trust XcelUP for upskilling</p>
     </div>
     <div class="mission-item">
-      <div class="mission-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8);"><i class="fas fa-rocket"></i></div>
+      <div class="mission-icon" style="background:linear-gradient(135deg,#0C5CA0,#1C78BC);"><i class="fas fa-rocket"></i></div>
       <h4>Fast-Growing</h4>
       <p>Early-stage with massive opportunity to shape the product</p>
     </div>
@@ -298,7 +305,7 @@
     <h2 class="section-title">What makes us different</h2>
     <div class="why-grid">
       <div class="why-card">
-        <div class="why-card-icon" style="background:linear-gradient(135deg,#B45309,#D97706);"><i class="fas fa-lightbulb"></i></div>
+        <div class="why-card-icon" style="background:linear-gradient(135deg,#0C5CA0,#1C78BC);"><i class="fas fa-lightbulb"></i></div>
         <h4>Meaningful Work</h4>
         <p>Every feature you build directly helps people learn new skills and advance their careers.</p>
       </div>
@@ -308,12 +315,12 @@
         <p>Node.js, OpenAI, Cloud Run, MySQL — work with the latest AI and cloud technologies.</p>
       </div>
       <div class="why-card">
-        <div class="why-card-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8);"><i class="fas fa-users"></i></div>
+        <div class="why-card-icon" style="background:linear-gradient(135deg,#0C5CA0,#1C78BC);"><i class="fas fa-users"></i></div>
         <h4>Small Team, Big Impact</h4>
         <p>Your ideas matter. No bureaucracy — ship fast, iterate faster, own your work end-to-end.</p>
       </div>
       <div class="why-card">
-        <div class="why-card-icon" style="background:linear-gradient(135deg,#D97706,#F59E0B);"><i class="fas fa-chart-line"></i></div>
+        <div class="why-card-icon" style="background:linear-gradient(135deg,#1C78BC,#FF8A1F);"><i class="fas fa-chart-line"></i></div>
         <h4>Growth Path</h4>
         <p>Grow with the company. Early team members shape the culture, product, and direction.</p>
       </div>
@@ -396,18 +403,18 @@
 
 
 <style>
-  .site-foot{background:#1C1917;color:#F5F0EB;padding:3rem 0 1.5rem;font-family:'Bricolage Grotesque',-apple-system,sans-serif;margin-top:4rem}
+  .site-foot{background:#06182C;color:#F4F7FB;padding:3rem 0 1.5rem;font-family:'Bricolage Grotesque',-apple-system,sans-serif;margin-top:4rem}
   .site-foot-in{max-width:1400px;margin:0 auto;padding:0 2rem}
   .site-foot-content{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-bottom:2rem}
   .site-foot-brand{display:flex;flex-direction:column;gap:1rem}
   .site-foot-logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem}
-  .site-foot-logo img{height:2rem;width:2rem;border-radius:8px}
+  .site-foot-logo img.brand-lockup{height:2.25rem;width:auto;border-radius:0}
   .site-foot-brand p{opacity:.5;line-height:1.7;font-size:.88rem;max-width:300px}
   .site-foot-links{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-  .site-foot-links h4{font-weight:700;margin-bottom:1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,235,.4)}
-  .site-foot-links a{display:block;color:rgba(245,240,235,.65);text-decoration:none;margin-bottom:.6rem;font-size:.85rem;font-weight:500;transition:all .2s}
-  .site-foot-links a:hover{color:#F5F0EB;transform:translateX(3px)}
-  .site-foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(245,240,235,.06);font-size:.78rem;color:rgba(245,240,235,.35)}
+  .site-foot-links h4{font-weight:700;margin-bottom:1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(244,247,251,.55)}
+  .site-foot-links a{display:block;color:rgba(244,247,251,.78);text-decoration:none;margin-bottom:.6rem;font-size:.85rem;font-weight:500;transition:all .2s}
+  .site-foot-links a:hover{color:#F4F7FB;transform:translateX(3px)}
+  .site-foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(244,247,251,.08);font-size:.78rem;color:rgba(244,247,251,.55)}
   .site-foot-social{display:flex;align-items:center;gap:1rem}
   .site-foot-social a{display:flex;align-items:center;transition:transform .2s}
   .site-foot-social a:hover{transform:scale(1.15)}
@@ -423,9 +430,8 @@
   <div class="site-foot-in">
     <div class="site-foot-content">
       <div class="site-foot-brand">
-        <div class="site-foot-logo">
-          <img src="/images/XcelUP.png" alt="XcelUP">
-          <span>XcelUP</span>
+<div class="site-foot-logo">
+          <img class="brand-lockup" src="/images/brand/xcelup-lockup-horizontal-color-dark.svg" alt="XcelUP">
         </div>
         <p>Accelerating your journey to excellence with AI-powered learning experiences that transform potential into peak performance.</p>
       </div>
