@@ -99,6 +99,7 @@ a{text-decoration:none;color:inherit}
 .hero-left{animation:fu .8s var(--ease)}
 .play-btn{position:fixed;bottom:24px;right:24px;z-index:99;background:var(--indigo);color:white;border:none;width:56px;height:56px;border-radius:50%;font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--s-lg);transition:all .3s var(--ease)}
 .play-btn:hover{transform:scale(1.1);background:#063663}
+.play-btn:focus-visible{outline:3px solid #FF8A1F;outline-offset:3px}
 .h-badge{display:inline-flex;align-items:center;gap:8px;background:var(--es);color:var(--accent2);border:1px solid rgba(5,150,105,.15);padding:6px 16px;border-radius:100px;font-size:12px;font-weight:700;margin-bottom:28px}
 .h-title{font-family:'Newsreader',Georgia,serif;font-size:52px;font-weight:400;line-height:1.08;letter-spacing:-1.5px;margin-bottom:24px}
 .h-title em{font-style:italic;color:var(--indigo)}
@@ -329,12 +330,14 @@ a{text-decoration:none;color:inherit}
 .ft-soc a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 
 /* ═══ MODALS ═══ */
-.video-modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,.8);backdrop-filter:blur(5px);align-items:center;justify-content:center}
+.video-modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background-color:rgba(6,24,44,.82);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:24px}
 .video-modal.active{display:flex}
-.video-modal-content{position:relative;width:90%;max-width:900px}
-.video-modal-aspect-ratio{position:relative;padding-bottom:56.25%;height:0;background:#000;border-radius:20px;overflow:hidden}
-.video-modal-aspect-ratio iframe{position:absolute;top:0;left:0;width:100%;height:100%}
-.close-modal-button{position:absolute;top:-40px;right:0;color:#fff;font-size:2rem;font-weight:bold;cursor:pointer}
+.video-modal-content{position:relative;width:min(960px,100%);max-width:960px}
+.video-modal-aspect-ratio{position:relative;padding-bottom:56.25%;height:0;background:#06182C;border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.video-modal-aspect-ratio video{position:absolute;top:0;left:0;width:100%;height:100%;background:#06182C}
+.close-modal-button{position:absolute;top:-44px;right:0;width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;line-height:1;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.close-modal-button:hover,.close-modal-button:focus-visible{background:rgba(255,255,255,.24)}
+@media(max-width:768px){.video-modal{padding:56px 12px 16px}.video-modal-aspect-ratio{border-radius:14px}.close-modal-button{top:-44px;right:4px}}
 .modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,.5)}
 .modal-content{background-color:var(--card);position:absolute;top:65px;left:50%;transform:translateX(-50%);padding:10px;border-radius:16px;width:94%;max-width:1100px;height:87%;border:1px solid var(--border);box-shadow:var(--s-xl);overflow:hidden}
 .modal-content iframe{width:100%;height:100%;border:none}
@@ -606,7 +609,7 @@ a{text-decoration:none;color:inherit}
     <iframe class="hero-bg-video" src="https://www.youtube.com/embed/7o85u9mQux0?autoplay=1&mute=1&loop=1&playlist=7o85u9mQux0&controls=0&showinfo=0&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media"></iframe>
     <div class="hero-in">
         <div class="hero-left">
-            <button class="play-btn" id="playVideoBtn" aria-label="Play Video"><i class="fas fa-play"></i></button>
+            <button class="play-btn" id="playVideoBtn" type="button" aria-label="Play the XcelUP conversation video" aria-haspopup="dialog" aria-controls="videoModal"><i class="fas fa-play" aria-hidden="true"></i></button>
             <div class="h-badge"><i class="fas fa-building"></i> For teams responsible for workforce readiness</div>
             <h1 class="h-title">Turn your organization's knowledge into <em>workforce readiness.</em></h1>
             <p class="h-desc">XcelUP transforms your documents, SOPs, playbooks, and internal expertise into instant answers, personalized learning paths, and measurable readiness across every role.</p>
@@ -640,6 +643,24 @@ a{text-decoration:none;color:inherit}
                 <div class="hv-out"><div class="hv-out-ico" style="background:var(--is);color:var(--indigo)"><i class="fas fa-chart-line"></i></div><div><div class="hv-out-t">Readiness Leaders Can See</div><div class="hv-out-s">Spot capability gaps, progress, and readiness across teams.</div></div></div>
             </div></div>
         </div>
+    </div>
+</section>
+
+<!-- ═══ WATCH THE CONVERSATION ═══ -->
+<section id="watch" class="watch">
+    <div class="ctr">
+        <div class="ps-head rv">
+            <span class="slbl" style="color:var(--brand-blue);">Watch the conversation</span>
+            <h2>See how XcelUP turns company know-how into a <em>job-ready workforce</em></h2>
+            <p>Maya, host, and Daniel, Technical SME at XcelUP, talk through how organizations create value with XcelUP.</p>
+        </div>
+        <div class="watch-player rv">
+            <video id="inlinePodcast" controls preload="metadata" playsinline poster="/media/podcast-poster.jpg" width="1280" height="720">
+                <source src="/media/how-xcelup-creates-value.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="watch-meta">How XcelUP creates value at organizations · 6 min</p>
     </div>
 </section>
 
@@ -1057,25 +1078,6 @@ a{text-decoration:none;color:inherit}
 </section>
 
 
-<!-- ═══ WATCH THE CONVERSATION ═══ -->
-<section id="watch" class="watch">
-    <div class="ctr">
-        <div class="ps-head rv">
-            <span class="slbl" style="color:var(--brand-blue);">Watch the conversation</span>
-            <h2>See how XcelUP turns company know-how into a <em>job-ready workforce</em></h2>
-            <p>Maya, host, and Daniel, Technical SME at XcelUP, talk through how organizations create value with XcelUP.</p>
-        </div>
-        <div class="watch-player rv">
-            <video controls preload="metadata" playsinline poster="/media/podcast-poster.jpg" width="1280" height="720">
-                <source src="/media/how-xcelup-creates-value.mp4" type="video/mp4">
-                <track kind="captions" srclang="en" label="English" src="/media/how-xcelup-creates-value.vtt" default>
-                Your browser does not support the video tag.
-            </video>
-        </div>
-        <p class="watch-meta">How XcelUP creates value at organizations · 6 min · Captions available</p>
-    </div>
-</section>
-
 <!-- ═══ IMPACT ═══ -->
 <section class="impact">
     <div class="ctr">
@@ -1113,7 +1115,18 @@ a{text-decoration:none;color:inherit}
     </div></div></div>
 </section>
 
-<div id="videoModal" class="video-modal"><div class="video-modal-content"><span class="close-modal-button" id="closeModalBtn">&times;</span><div class="video-modal-aspect-ratio"><iframe id="modalVideo" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div></div>
+<div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+  <div class="video-modal-content">
+    <h2 id="videoModalTitle" class="visually-hidden">How XcelUP creates value at organizations</h2>
+    <button type="button" class="close-modal-button" id="closeModalBtn" aria-label="Close video">&times;</button>
+    <div class="video-modal-aspect-ratio">
+      <video id="modalPodcast" controls preload="metadata" playsinline poster="/media/podcast-poster.jpg">
+        <source src="/media/how-xcelup-creates-value.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</div>
 
 
 <style>
@@ -1194,10 +1207,67 @@ const ivo=document.getElementById('videoOverlay');if(ivo)ivo.addEventListener('c
 document.addEventListener('DOMContentLoaded',function(){
     new TM();
 
-    // Video modal
-    try{const m=document.getElementById("videoModal"),pb=document.getElementById("playVideoBtn"),cb=document.getElementById("closeModalBtn"),mi=document.getElementById("modalVideo");const vs="https://www.youtube.com/embed/7o85u9mQux0?autoplay=1&rel=0&controls=0&showinfo=0&modestbranding=1&iv_load_policy=3";
-    const om=()=>{if(m&&mi){m.classList.add("active");mi.src=vs}};const cm=()=>{if(m&&mi){m.classList.remove("active");mi.src=""}};
-    if(pb)pb.addEventListener('click',om);if(cb)cb.addEventListener('click',cm);if(m)m.addEventListener('click',e=>{if(e.target===m)cm()})}catch(e){console.error("XcelUP:",e)}
+    // Podcast modal
+    try{
+      const modal=document.getElementById("videoModal");
+      const playBtn=document.getElementById("playVideoBtn");
+      const closeBtn=document.getElementById("closeModalBtn");
+      const modalVideo=document.getElementById("modalPodcast");
+      const inlineVideo=document.getElementById("inlinePodcast");
+      let lastFocus=null;
+
+      const pauseAndReset=(video)=>{
+        if(!video) return;
+        video.pause();
+        try{video.currentTime=0}catch(err){}
+      };
+      const focusables=()=>[closeBtn, modalVideo].filter(Boolean);
+      const openModal=()=>{
+        if(!modal||!modalVideo) return;
+        lastFocus=document.activeElement;
+        if(inlineVideo && !inlineVideo.paused) inlineVideo.pause();
+        modal.hidden=false;
+        modal.classList.add("active");
+        document.body.style.overflow="hidden";
+        modalVideo.currentTime=0;
+        const playPromise=modalVideo.play();
+        if(playPromise&&typeof playPromise.catch==="function") playPromise.catch(()=>{});
+        closeBtn.focus();
+      };
+      const closeModal=()=>{
+        if(!modal||!modalVideo) return;
+        pauseAndReset(modalVideo);
+        modal.classList.remove("active");
+        modal.hidden=true;
+        document.body.style.overflow="";
+        if(lastFocus&&typeof lastFocus.focus==="function") lastFocus.focus();
+        else if(playBtn) playBtn.focus();
+      };
+
+      if(playBtn) playBtn.addEventListener("click", openModal);
+      if(closeBtn) closeBtn.addEventListener("click", closeModal);
+      if(modal) modal.addEventListener("click", (e)=>{ if(e.target===modal) closeModal(); });
+      document.addEventListener("keydown", (e)=>{
+        if(!modal||!modal.classList.contains("active")) return;
+        if(e.key==="Escape"){ e.preventDefault(); closeModal(); return; }
+        if(e.key!=="Tab") return;
+        const items=focusables();
+        if(!items.length) return;
+        const first=items[0], last=items[items.length-1];
+        if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+      });
+      if(inlineVideo){
+        inlineVideo.addEventListener("play", ()=>{
+          if(modalVideo && !modalVideo.paused) modalVideo.pause();
+        });
+      }
+      if(modalVideo){
+        modalVideo.addEventListener("play", ()=>{
+          if(inlineVideo && !inlineVideo.paused) inlineVideo.pause();
+        });
+      }
+    }catch(e){console.error("XcelUP:",e)}
 
     // Mobile menu
     const mt=document.querySelector('.mmtoggle'),nl=document.querySelector('.nav-r');
