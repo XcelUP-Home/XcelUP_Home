@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#06182C">
+    <link rel="stylesheet" href="/css/brand.css">
   <title>Contact Us - XcelUP</title>
-  <link rel="icon" type="image/png" href="/images/XcelUP.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    ::selection { background: #FEF3C7; color: #1C1917; }
+    ::selection { background: #E8F1F8; color: #06182C; }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(168,162,158,.3); border-radius: 3px; }
@@ -19,8 +26,8 @@
 
     body {
       font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
-      background: #F5F0EB;
-      color: #1C1917;
+      background: #F4F7FB;
+      color: #06182C;
       min-height: 100vh;
     }
 
@@ -41,12 +48,12 @@
       align-items: center;
       gap: 5px;
       padding: 4px 12px;
-      background: rgba(180,83,9,.06);
-      border: 1px solid rgba(180,83,9,.12);
+      background: rgba(12,92,160,.07);
+      border: 1px solid rgba(12,92,160,.12);
       border-radius: 999px;
       font-size: .65rem;
       font-weight: 700;
-      color: #B45309;
+      color: #0C5CA0;
       letter-spacing: .05em;
       text-transform: uppercase;
       margin-bottom: 12px;
@@ -55,12 +62,12 @@
       font-family: 'Newsreader', Georgia, serif;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 700;
-      color: #1C1917;
+      color: #06182C;
       margin-bottom: .4rem;
     }
     .contact-hero p {
       font-size: .9rem;
-      color: #78716C;
+      color: #3D4F61;
       max-width: 480px;
       margin: 0 auto;
     }
@@ -91,12 +98,12 @@
       gap: 12px;
       padding: 14px 16px;
       background: #FFFFFF;
-      border: 1px solid rgba(28,25,23,.06);
+      border: 1px solid rgba(6,24,44,.08);
       border-radius: 12px;
       transition: all .2s;
     }
     .contact-card:hover {
-      border-color: rgba(180,83,9,.15);
+      border-color: rgba(12,92,160,.15);
       box-shadow: 0 2px 12px rgba(0,0,0,.04);
       transform: translateY(-1px);
     }
@@ -115,17 +122,17 @@
       font-size: .85rem;
       font-weight: 700;
       margin-bottom: 2px;
-      color: #1C1917;
+      color: #06182C;
     }
     .contact-card p {
       font-size: .78rem;
-      color: #78716C;
+      color: #3D4F61;
       line-height: 1.5;
       margin-bottom: 4px;
     }
     .contact-card a {
       font-size: .78rem;
-      color: #B45309;
+      color: #0C5CA0;
       text-decoration: none;
       font-weight: 600;
     }
@@ -134,7 +141,7 @@
     /* Form */
     .contact-form-card {
       background: #FFFFFF;
-      border: 1px solid rgba(28,25,23,.06);
+      border: 1px solid rgba(6,24,44,.08);
       border-radius: 14px;
       padding: 24px;
       box-shadow: 0 1px 4px rgba(0,0,0,.03);
@@ -157,7 +164,7 @@
       display: block;
       font-size: .78rem;
       font-weight: 600;
-      color: #1C1917;
+      color: #06182C;
       margin-bottom: 5px;
     }
     .form-group input,
@@ -165,28 +172,28 @@
     .form-group textarea {
       width: 100%;
       padding: 9px 12px;
-      border: 1.5px solid #E7E1D9;
+      border: 1.5px solid #D5E0EA;
       border-radius: 10px;
       font-family: inherit;
       font-size: .85rem;
-      color: #1C1917;
-      background: #FAFAF9;
+      color: #06182C;
+      background: #F4F7FB;
       transition: all .2s;
     }
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: rgba(180,83,9,.4);
-      box-shadow: 0 0 0 3px rgba(180,83,9,.06);
+      border-color: rgba(12,92,160,.40);
+      box-shadow: 0 0 0 3px rgba(12,92,160,.07);
     }
     .form-group textarea { resize: vertical; min-height: 100px; }
 
     .form-submit {
       width: 100%;
       padding: 10px 24px;
-      background: #1C1917;
-      color: #F5F0EB;
+      background: #06182C;
+      color: #F4F7FB;
       border: none;
       border-radius: 10px;
       font-family: inherit;
@@ -194,16 +201,16 @@
       font-weight: 600;
       cursor: pointer;
       transition: all .25s;
-      box-shadow: 0 2px 8px rgba(28,25,23,.12);
+      box-shadow: 0 2px 8px rgba(6,24,44,.14);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
     .form-submit:hover {
-      background: #292524;
+      background: #0A243D;
       transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(28,25,23,.18);
+      box-shadow: 0 4px 16px rgba(6,24,44,.20);
     }
 
     /* Success message */
@@ -222,7 +229,7 @@
       font-size: 1.1rem;
       margin-bottom: .3rem;
     }
-    .form-success p { font-size: .82rem; color: #78716C; }
+    .form-success p { font-size: .82rem; color: #3D4F61; }
 
     @media (max-width: 768px) {
       .contact-grid { grid-template-columns: 1fr; }
@@ -235,36 +242,36 @@
 
 <!-- ═══ STATIC HEADER WITH SCROLL LINKS + BACK BUTTON (sub-pages only) ═══ -->
 <style>
-  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg,#F5F0EB);border-bottom:1px solid rgba(28,25,23,.08);font-family:'Bricolage Grotesque',-apple-system,sans-serif;transition:all .35s cubic-bezier(.22,1,.36,1)}
-  .site-nav.scrolled{background:rgba(245,240,235,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(28,25,23,.18)}
+  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg,#F4F7FB);border-bottom:1px solid rgba(6,24,44,.10);font-family:'Bricolage Grotesque',-apple-system,sans-serif;transition:all .35s cubic-bezier(.22,1,.36,1)}
+  .site-nav.scrolled{background:rgba(244,247,251,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(6,24,44,.20)}
   .site-nav-in{max-width:1320px;margin:0 auto;padding:0 48px;height:56px;display:flex;align-items:center;gap:4px}
 .site-nav-brand{margin-right:auto}
-.site-nav-brand{display:flex;align-items:center;gap:8px;color:#1C1917;text-decoration:none;flex-shrink:0;font-weight:700;font-size:15px}
-  .site-nav-brand img{height:28px;width:28px;border-radius:8px}
+.site-nav-brand{display:flex;align-items:center;gap:8px;color:#06182C;text-decoration:none;flex-shrink:0;font-weight:700;font-size:15px}
+  .site-nav-brand img.brand-lockup{height:34px;width:auto;border-radius:0}
   .site-nav-logo{display:flex;flex-direction:column;justify-content:center;gap:1px}
   .site-nav-logo .name{display:flex;align-items:center;gap:8px}
-  .site-nav-logo .patent{font-size:10px;color:#A8A29E;font-weight:500}
-  .site-nav-logo .tag{font-size:10px;font-weight:600;color:#78716C;line-height:1.2;letter-spacing:.1px;white-space:nowrap}
+  .site-nav-logo .patent{font-size:10px;color:#4A5D70;font-weight:500}
+  .site-nav-logo .tag{font-size:10px;font-weight:600;color:#3D4F61;line-height:1.2;letter-spacing:.1px;white-space:nowrap}
   .site-nav-mid{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600}
-  .site-nav-mid a{color:#78716C;padding:6px 12px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
-  .site-nav-mid a:hover{color:#1C1917;border-color:rgba(28,25,23,.08);background:rgba(28,25,23,.02)}
+  .site-nav-mid a{color:#3D4F61;padding:6px 12px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+  .site-nav-mid a:hover{color:#06182C;border-color:rgba(6,24,44,.10);background:rgba(6,24,44,.03)}
   .site-nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;font-weight:600}
-  .site-nav-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid rgba(28,25,23,.08);color:#78716C;background:transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:inherit;cursor:pointer;font-size:12px;font-weight:600}
-  .site-nav-back:hover{color:#1C1917;border-color:rgba(28,25,23,.18);background:rgba(28,25,23,.02)}
+  .site-nav-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid rgba(6,24,44,.10);color:#3D4F61;background:transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:inherit;cursor:pointer;font-size:12px;font-weight:600}
+  .site-nav-back:hover{color:#06182C;border-color:rgba(6,24,44,.20);background:rgba(6,24,44,.03)}
   .site-nav-back i{font-size:10px}
-  .site-nav-cta{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;color:#fff;background:#1C1917;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(28,25,23,.12)}
+  .site-nav-cta{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;color:#fff;background:#06182C;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(6,24,44,.14)}
   .site-nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
-  .site-nav-burger{display:none;background:none;border:none;font-size:1.25rem;color:#1C1917;cursor:pointer;padding:.5rem;border-radius:8px}
+  .site-nav-burger{display:none;background:none;border:none;font-size:1.25rem;color:#06182C;cursor:pointer;padding:.5rem;border-radius:8px}
   @media(max-width:900px){
     .site-nav-in{padding:0 24px}
     .site-nav-logo .tag{display:none}
     .site-nav-mid{display:none}
     .site-nav-right{display:none}
-    .site-nav-mobile{display:none;position:absolute;top:56px;left:0;right:0;background:#F5F0EB;flex-direction:column;padding:24px;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.1);border-top:1px solid rgba(28,25,23,.08);border-radius:0 0 16px 16px}
+    .site-nav-mobile{display:none;position:absolute;top:56px;left:0;right:0;background:#F4F7FB;flex-direction:column;padding:24px;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.1);border-top:1px solid rgba(6,24,44,.10);border-radius:0 0 16px 16px}
     .site-nav-mobile.open{display:flex}
-    .site-nav-mobile a{color:#78716C;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px}
-    .site-nav-mobile a:hover{color:#1C1917;background:rgba(28,25,23,.04)}
-    .site-nav-mobile .site-nav-cta{background:#1C1917;color:#fff !important;text-align:center;box-shadow:0 2px 6px rgba(28,25,23,.12)}
+    .site-nav-mobile a{color:#3D4F61;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px}
+    .site-nav-mobile a:hover{color:#06182C;background:rgba(6,24,44,.05)}
+    .site-nav-mobile .site-nav-cta{background:#06182C;color:#fff !important;text-align:center;box-shadow:0 2px 6px rgba(6,24,44,.14)}
     .site-nav-burger{display:block}
   }
   @media(min-width:901px){.site-nav-mobile{display:none !important}}
@@ -274,9 +281,9 @@
 <nav class="site-nav" id="siteNav">
   <div class="site-nav-in">
     <a href="/" class="site-nav-brand">
-      <img src="/images/XcelUP.png" alt="XcelUP logo">
+<img class="brand-lockup" src="/images/brand/xcelup-lockup-horizontal-color.svg" alt="XcelUP logo">
       <div class="site-nav-logo">
-        <span class="name">XcelUP <span class="patent">Patent Pending</span></span>
+        <span class="name"><span class="patent">Patent Pending</span></span>
         <span class="tag">Innovation is no longer the bottleneck. Adoption is.&trade;</span>
       </div>
     </a>
@@ -352,7 +359,7 @@
       <div class="contact-cards">
 
         <div class="contact-card">
-          <div class="contact-card-icon" style="background:linear-gradient(135deg,#B45309,#D97706);">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#0C5CA0,#1C78BC);">
             <i class="fas fa-envelope"></i>
           </div>
           <div>
@@ -363,7 +370,7 @@
         </div>
 
         <div class="contact-card">
-          <div class="contact-card-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8);">
+          <div class="contact-card-icon" style="background:linear-gradient(135deg,#0C5CA0,#1C78BC);">
             <i class="fas fa-handshake"></i>
           </div>
           <div>
@@ -392,7 +399,7 @@
 <div class="contact-form-card">
   <h3>Send Us a Message</h3>
 
-  <p style="font-size:.85rem; color:#78716C; margin-bottom:1.25rem;">
+  <p style="font-size:.85rem; color:#3D4F61; margin-bottom:1.25rem;">
     Have a question or want to apply for the XcelUP Pilot?
     Send us an email and we'll get back to you.
   </p>
@@ -416,18 +423,18 @@
 
 
 <style>
-  .site-foot{background:#1C1917;color:#F5F0EB;padding:3rem 0 1.5rem;font-family:'Bricolage Grotesque',-apple-system,sans-serif;margin-top:4rem}
+  .site-foot{background:#06182C;color:#F4F7FB;padding:3rem 0 1.5rem;font-family:'Bricolage Grotesque',-apple-system,sans-serif;margin-top:4rem}
   .site-foot-in{max-width:1400px;margin:0 auto;padding:0 2rem}
   .site-foot-content{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-bottom:2rem}
   .site-foot-brand{display:flex;flex-direction:column;gap:1rem}
   .site-foot-logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem}
-  .site-foot-logo img{height:2rem;width:2rem;border-radius:8px}
+  .site-foot-logo img.brand-lockup{height:2.25rem;width:auto;border-radius:0}
   .site-foot-brand p{opacity:.5;line-height:1.7;font-size:.88rem;max-width:300px}
   .site-foot-links{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-  .site-foot-links h4{font-weight:700;margin-bottom:1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,235,.4)}
-  .site-foot-links a{display:block;color:rgba(245,240,235,.65);text-decoration:none;margin-bottom:.6rem;font-size:.85rem;font-weight:500;transition:all .2s}
-  .site-foot-links a:hover{color:#F5F0EB;transform:translateX(3px)}
-  .site-foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(245,240,235,.06);font-size:.78rem;color:rgba(245,240,235,.35)}
+  .site-foot-links h4{font-weight:700;margin-bottom:1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(244,247,251,.55)}
+  .site-foot-links a{display:block;color:rgba(244,247,251,.78);text-decoration:none;margin-bottom:.6rem;font-size:.85rem;font-weight:500;transition:all .2s}
+  .site-foot-links a:hover{color:#F4F7FB;transform:translateX(3px)}
+  .site-foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(244,247,251,.08);font-size:.78rem;color:rgba(244,247,251,.55)}
   .site-foot-social{display:flex;align-items:center;gap:1rem}
   .site-foot-social a{display:flex;align-items:center;transition:transform .2s}
   .site-foot-social a:hover{transform:scale(1.15)}
@@ -443,9 +450,8 @@
   <div class="site-foot-in">
     <div class="site-foot-content">
       <div class="site-foot-brand">
-        <div class="site-foot-logo">
-          <img src="/images/XcelUP.png" alt="XcelUP">
-          <span>XcelUP</span>
+<div class="site-foot-logo">
+          <img class="brand-lockup" src="/images/brand/xcelup-lockup-horizontal-color-dark.svg" alt="XcelUP">
         </div>
         <p>Accelerating your journey to excellence with AI-powered learning experiences that transform potential into peak performance.</p>
       </div>

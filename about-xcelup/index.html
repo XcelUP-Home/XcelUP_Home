@@ -3,32 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#06182C">
+    <link rel="stylesheet" href="/css/brand.css">
   <title>About XcelUP — Human Learning at the Speed of AI</title>
-  <link rel="icon" type="image/png" href="/images/XcelUP.png">
-  <meta name="description" content="XcelUP is the learning platform built to match the speed of human learning to the speed of AI-driven innovation.">
+<meta name="description" content="XcelUP is the learning platform built to match the speed of human learning to the speed of AI-driven innovation.">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/header-standard.css">
   <link rel="stylesheet" href="/css/responsive-standard.css">
   <style>
     :root {
-      --bg: #F5F0EB; --dark: #1C1917; --muted: #78716C; --border: #E7E1D9;
-      --primary: #B45309; --accent2: #059669;
+      --bg: #F4F7FB; --dark: #06182C; --muted: #3D4F61; --border: #D5E0EA;
+      --primary: #0C5CA0; --accent2: #059669;
       --ease: cubic-bezier(.22,.61,.36,1);
     }
     body { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; background: var(--bg); color: var(--dark); overflow-x: hidden; }
     body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.025; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E"); background-size:200px; }
-    ::selection { background: #FEF3C7; }
+    ::selection { background: #E8F1F8; }
     ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-thumb { background: rgba(180,83,9,.15); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: rgba(12,92,160,.15); border-radius: 3px; }
 
     /* Scroll progress */
-    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--primary), #F59E0B); z-index: 1200; will-change: transform; }
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--primary), #FF8A1F); z-index: 1200; will-change: transform; }
 
     /* Mission — opens the page */
     .mission { max-width: 900px; margin: 0 auto; padding: 6.5rem 2rem 5.5rem; text-align: center; position: relative; z-index: 1; }
     .hero-glow { position: absolute; top: -18%; left: 50%; width: 900px; height: 560px; transform: translateX(-50%); pointer-events: none; z-index: -1;
-      background: radial-gradient(closest-side, rgba(180,83,9,.10), rgba(180,83,9,0) 70%); filter: blur(10px); animation: drift 16s ease-in-out infinite; }
+      background: radial-gradient(closest-side, rgba(12,92,160,.10), rgba(180,83,9,0) 70%); filter: blur(10px); animation: drift 16s ease-in-out infinite; }
     @keyframes drift {
       0%,100% { transform: translateX(-50%) translateY(0) scale(1); opacity: .9; }
       50%     { transform: translateX(-46%) translateY(18px) scale(1.06); opacity: 1; }
@@ -52,15 +59,15 @@
     .team-intro { color: var(--muted); line-height: 1.75; font-size: 1rem; margin: 0 auto; max-width: 560px; }
 
     .leader { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: center; background: white; border: 1px solid var(--border); border-radius: 22px; padding: 34px; margin-bottom: 28px;
-      box-shadow: 0 22px 55px -45px rgba(28,25,23,.55); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease); }
-    .leader:hover { transform: translateY(-5px); box-shadow: 0 32px 66px -40px rgba(28,25,23,.5); border-color: rgba(180,83,9,.26); }
+      box-shadow: 0 22px 55px -45px rgba(6,24,44,.45); transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease); }
+    .leader:hover { transform: translateY(-5px); box-shadow: 0 32px 66px -40px rgba(6,24,44,.40); border-color: rgba(12,92,160,.26); }
     .leader:last-child { margin-bottom: 0; }
     .leader-figure { position: relative; overflow: hidden; border-radius: 16px; background: var(--border); }
     .leader-photo { display: block; width: 100%; height: 234px; object-fit: cover; object-position: center top; transition: transform .8s var(--ease); }
     .leader:hover .leader-photo { transform: scale(1.05); }
     .leader-name { font-family: 'Newsreader', serif; font-size: 1.85rem; font-weight: 700; margin: 0 0 12px; line-height: 1.15; letter-spacing: -.015em; }
     .leader-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .leader-role { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--primary); background: rgba(180,83,9,.07); border: 1px solid rgba(180,83,9,.16); padding: 6px 12px; border-radius: 20px; }
+    .leader-role { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--primary); background: rgba(12,92,160,.08); border: 1px solid rgba(12,92,160,.16); padding: 6px 12px; border-radius: 20px; }
     .leader-loc { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
     .leader-loc i { font-size: 10px; color: var(--primary); opacity: .85; }
     .leader-bio { color: var(--muted); font-size: 1rem; line-height: 1.8; margin: 0; max-width: 620px; }
@@ -72,7 +79,7 @@
     .cta-section p { color: var(--muted); max-width: 500px; margin: 0 auto 26px; font-size: .95rem; line-height: 1.7; }
     .cta-btn { display: inline-flex; align-items: center; gap: 9px; background: var(--dark); color: white; padding: 13px 26px; border-radius: 11px; font-weight: 700; font-size: .88rem; text-decoration: none; font-family: inherit; border: none; cursor: pointer;
       transition: background .3s ease, transform .3s var(--ease), box-shadow .3s var(--ease); }
-    .cta-btn:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(180,83,9,.8); }
+    .cta-btn:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(12,92,160,.45); }
     .cta-btn i { transition: transform .3s var(--ease); }
     .cta-btn:hover i { transform: translateX(2px); }
     .cta-btn-outline { background: transparent; color: var(--dark); border: 1px solid var(--border); margin-left: 8px; }
@@ -116,36 +123,36 @@
 
 <!-- ═══ STATIC HEADER WITH SCROLL LINKS + BACK BUTTON (sub-pages only) ═══ -->
 <style>
-  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg,#F5F0EB);border-bottom:1px solid rgba(28,25,23,.08);font-family:'Bricolage Grotesque',-apple-system,sans-serif;transition:all .35s cubic-bezier(.22,1,.36,1)}
-  .site-nav.scrolled{background:rgba(245,240,235,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(28,25,23,.18)}
+  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg,#F4F7FB);border-bottom:1px solid rgba(6,24,44,.10);font-family:'Bricolage Grotesque',-apple-system,sans-serif;transition:all .35s cubic-bezier(.22,1,.36,1)}
+  .site-nav.scrolled{background:rgba(244,247,251,.82);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:rgba(6,24,44,.20)}
   .site-nav-in{max-width:1320px;margin:0 auto;padding:0 48px;height:56px;display:flex;align-items:center;gap:4px}
 .site-nav-brand{margin-right:auto}
-  .site-nav-brand{display:flex;align-items:center;gap:8px;color:#1C1917;text-decoration:none;flex-shrink:0;font-weight:700;font-size:15px}
-  .site-nav-brand img{height:28px;width:28px;border-radius:8px}
+  .site-nav-brand{display:flex;align-items:center;gap:8px;color:#06182C;text-decoration:none;flex-shrink:0;font-weight:700;font-size:15px}
+  .site-nav-brand img.brand-lockup{height:34px;width:auto;border-radius:0}
   .site-nav-logo{display:flex;flex-direction:column;justify-content:center;gap:1px}
   .site-nav-logo .name{display:flex;align-items:center;gap:8px}
-  .site-nav-logo .patent{font-size:10px;color:#A8A29E;font-weight:500}
-  .site-nav-logo .tag{font-size:10px;font-weight:600;color:#78716C;line-height:1.2;letter-spacing:.1px;white-space:nowrap}
+  .site-nav-logo .patent{font-size:10px;color:#4A5D70;font-weight:500}
+  .site-nav-logo .tag{font-size:10px;font-weight:600;color:#3D4F61;line-height:1.2;letter-spacing:.1px;white-space:nowrap}
   .site-nav-mid{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600}
-  .site-nav-mid a{color:#78716C;padding:6px 12px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
-  .site-nav-mid a:hover{color:#1C1917;border-color:rgba(28,25,23,.08);background:rgba(28,25,23,.02)}
+  .site-nav-mid a{color:#3D4F61;padding:6px 12px;border-radius:8px;border:1px solid transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+  .site-nav-mid a:hover{color:#06182C;border-color:rgba(6,24,44,.10);background:rgba(6,24,44,.03)}
   .site-nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;font-weight:600}
-  .site-nav-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid rgba(28,25,23,.08);color:#78716C;background:transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:inherit;cursor:pointer;font-size:12px;font-weight:600}
-  .site-nav-back:hover{color:#1C1917;border-color:rgba(28,25,23,.18);background:rgba(28,25,23,.02)}
+  .site-nav-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid rgba(6,24,44,.10);color:#3D4F61;background:transparent;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);font-family:inherit;cursor:pointer;font-size:12px;font-weight:600}
+  .site-nav-back:hover{color:#06182C;border-color:rgba(6,24,44,.20);background:rgba(6,24,44,.03)}
   .site-nav-back i{font-size:10px}
-  .site-nav-cta{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;color:#fff;background:#1C1917;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(28,25,23,.12)}
+  .site-nav-cta{padding:6px 14px;border-radius:8px;border:none;font-size:12px;font-weight:600;color:#fff;background:#06182C;text-decoration:none;transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 2px 6px rgba(6,24,44,.14)}
   .site-nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
-  .site-nav-burger{display:none;background:none;border:none;font-size:1.25rem;color:#1C1917;cursor:pointer;padding:.5rem;border-radius:8px}
+  .site-nav-burger{display:none;background:none;border:none;font-size:1.25rem;color:#06182C;cursor:pointer;padding:.5rem;border-radius:8px}
   @media(max-width:900px){
     .site-nav-in{padding:0 24px}
     .site-nav-logo .tag{display:none}
     .site-nav-mid{display:none}
     .site-nav-right{display:none}
-    .site-nav-mobile{display:none;position:absolute;top:56px;left:0;right:0;background:#F5F0EB;flex-direction:column;padding:24px;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.1);border-top:1px solid rgba(28,25,23,.08);border-radius:0 0 16px 16px}
+    .site-nav-mobile{display:none;position:absolute;top:56px;left:0;right:0;background:#F4F7FB;flex-direction:column;padding:24px;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.1);border-top:1px solid rgba(6,24,44,.10);border-radius:0 0 16px 16px}
     .site-nav-mobile.open{display:flex}
-    .site-nav-mobile a{color:#78716C;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px}
-    .site-nav-mobile a:hover{color:#1C1917;background:rgba(28,25,23,.04)}
-    .site-nav-mobile .site-nav-cta{background:#1C1917;color:#fff !important;text-align:center;box-shadow:0 2px 6px rgba(28,25,23,.12)}
+    .site-nav-mobile a{color:#3D4F61;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px}
+    .site-nav-mobile a:hover{color:#06182C;background:rgba(6,24,44,.05)}
+    .site-nav-mobile .site-nav-cta{background:#06182C;color:#fff !important;text-align:center;box-shadow:0 2px 6px rgba(6,24,44,.14)}
     .site-nav-burger{display:block}
   }
   @media(min-width:901px){.site-nav-mobile{display:none !important}}
@@ -155,9 +162,9 @@
 <nav class="site-nav" id="siteNav">
   <div class="site-nav-in">
     <a href="/" class="site-nav-brand">
-      <img src="/images/XcelUP.png" alt="XcelUP logo">
+<img class="brand-lockup" src="/images/brand/xcelup-lockup-horizontal-color.svg" alt="XcelUP logo">
       <div class="site-nav-logo">
-        <span class="name">XcelUP <span class="patent">Patent Pending</span></span>
+        <span class="name"><span class="patent">Patent Pending</span></span>
         <span class="tag">Innovation is no longer the bottleneck. Adoption is.&trade;</span>
       </div>
     </a>
@@ -281,18 +288,18 @@
 
 
 <style>
-  .site-foot{background:#1C1917;color:#F5F0EB;padding:3rem 0 1.5rem;font-family:'Bricolage Grotesque',-apple-system,sans-serif;margin-top:4rem}
+  .site-foot{background:#06182C;color:#F4F7FB;padding:3rem 0 1.5rem;font-family:'Bricolage Grotesque',-apple-system,sans-serif;margin-top:4rem}
   .site-foot-in{max-width:1400px;margin:0 auto;padding:0 2rem}
   .site-foot-content{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-bottom:2rem}
   .site-foot-brand{display:flex;flex-direction:column;gap:1rem}
   .site-foot-logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem}
-  .site-foot-logo img{height:2rem;width:2rem;border-radius:8px}
+  .site-foot-logo img.brand-lockup{height:2.25rem;width:auto;border-radius:0}
   .site-foot-brand p{opacity:.5;line-height:1.7;font-size:.88rem;max-width:300px}
   .site-foot-links{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-  .site-foot-links h4{font-weight:700;margin-bottom:1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,235,.4)}
-  .site-foot-links a{display:block;color:rgba(245,240,235,.65);text-decoration:none;margin-bottom:.6rem;font-size:.85rem;font-weight:500;transition:all .2s}
-  .site-foot-links a:hover{color:#F5F0EB;transform:translateX(3px)}
-  .site-foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(245,240,235,.06);font-size:.78rem;color:rgba(245,240,235,.35)}
+  .site-foot-links h4{font-weight:700;margin-bottom:1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(244,247,251,.55)}
+  .site-foot-links a{display:block;color:rgba(244,247,251,.78);text-decoration:none;margin-bottom:.6rem;font-size:.85rem;font-weight:500;transition:all .2s}
+  .site-foot-links a:hover{color:#F4F7FB;transform:translateX(3px)}
+  .site-foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(244,247,251,.08);font-size:.78rem;color:rgba(244,247,251,.55)}
   .site-foot-social{display:flex;align-items:center;gap:1rem}
   .site-foot-social a{display:flex;align-items:center;transition:transform .2s}
   .site-foot-social a:hover{transform:scale(1.15)}
@@ -308,9 +315,8 @@
   <div class="site-foot-in">
     <div class="site-foot-content">
       <div class="site-foot-brand">
-        <div class="site-foot-logo">
-          <img src="/images/XcelUP.png" alt="XcelUP">
-          <span>XcelUP</span>
+<div class="site-foot-logo">
+          <img class="brand-lockup" src="/images/brand/xcelup-lockup-horizontal-color-dark.svg" alt="XcelUP">
         </div>
         <p>Accelerating your journey to excellence with AI-powered learning experiences that transform potential into peak performance.</p>
       </div>
