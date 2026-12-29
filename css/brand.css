@@ -66,7 +66,9 @@ body {
     radial-gradient(900px 420px at 100% 0%, rgba(12, 92, 160, 0.08), transparent 50%),
     var(--bg) !important;
   color: var(--dark);
-  letter-spacing: -0.011em;
+  letter-spacing: normal;
+  /* Outfit's space glyph is unusually narrow, so restore readable word gaps. */
+  word-spacing: 0.18em;
 }
 body::before { opacity: 0.08 !important; }
 
@@ -76,7 +78,8 @@ h1, h2, h3, h4,
 .xeva-l h2, .teach-l h2, .rplay-l h2, .rwd-l h2, .mob-r h2, .mcta-c h2 {
   font-family: var(--font) !important;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
 }
 
 .h-title em, .ps-head h2 em, .statement .line.accent, .team-title em,
@@ -132,6 +135,44 @@ img.logo-on-dark { display: none !important; }
 [data-theme="dark"] .logo-on-dark,
 [data-theme="dark"] img.logo-on-dark { display: block !important; }
 .site-foot-logo .brand-lockup { height: 36px; }
+
+/* Hero play control sits in normal flow under the trust row */
+.play-btn {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  display: flex !important;
+  margin: 4px auto 8px !important;
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 50% !important;
+  background: var(--brand-blue) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px rgba(12, 92, 160, 0.28);
+  z-index: 2;
+}
+.play-btn::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(12, 92, 160, 0.35);
+  animation: play-ring 2.2s ease-out infinite;
+  pointer-events: none;
+}
+.play-btn:hover {
+  transform: scale(1.06);
+  background: var(--shadow-blue) !important;
+}
+.play-btn .fa-play { margin-left: 2px; }
+.h-trust { padding-bottom: 18px !important; }
+@keyframes play-ring {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
 
 /* Hero */
 .hero {
@@ -313,4 +354,5 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
   .rv { opacity: 1 !important; transform: none !important; }
+  .play-btn::after { animation: none !important; opacity: 0.45; transform: none; }
 }
