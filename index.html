@@ -3,6 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+  (function(){
+    var KEY="xcelup_intro_seen";
+    try{
+      if(localStorage.getItem(KEY)==="1") return;
+      if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    }catch(e){return;}
+    var root=document.documentElement;
+    root.classList.add("xu-intro");
+    try{localStorage.setItem(KEY,"1");}catch(e){}
+    var css="html.xu-intro,html.xu-intro body{overflow:hidden!important}html.xu-intro::before{content:'';position:fixed;inset:0;background:#F5F8FC;z-index:9998}#xu-intro{position:fixed;inset:0;z-index:9999;background:#F5F8FC;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .3s ease}#xu-intro.xu-out{opacity:0;pointer-events:none}.xu-lockup{display:flex;align-items:center;gap:16px}.xu-mark{width:76px;height:76px;display:block;opacity:0;transform:scale(.92);filter:drop-shadow(0 10px 18px rgba(6,54,99,.22))}.xu-x{stroke-dasharray:42;stroke-dashoffset:42}.xu-arrow{opacity:0;transform:translate(-7px,8px)}.xu-word{height:34px;width:auto;opacity:0}@media (max-width:520px){.xu-lockup{flex-direction:column;gap:12px}.xu-word{height:30px}}";
+    var st=document.createElement("style");
+    st.textContent=css;
+    (document.head||root).appendChild(st);
+    var done=false, raf=0, fadeTimer=0;
+    function unlock(){ root.classList.remove("xu-intro"); }
+    function finish(immediate){
+      if(done) return;
+      done=true;
+      if(raf) cancelAnimationFrame(raf);
+      clearTimeout(fadeTimer);
+      var el=document.getElementById("xu-intro");
+      if(!el){ unlock(); return; }
+      if(immediate){ if(el.parentNode) el.parentNode.removeChild(el); unlock(); return; }
+      el.classList.add("xu-out");
+      fadeTimer=setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); unlock(); }, 300);
+    }
+    function clamp(v){ return v<0?0:v>1?1:v; }
+    function ease(v){ return 1-Math.pow(1-v,3); }
+    function mount(){
+      if(done) return;
+      if(!document.body){
+        if(mount.w) return;
+        mount.w=1;
+        var obs=new MutationObserver(function(){ if(document.body){ obs.disconnect(); mount(); } });
+        obs.observe(root,{childList:true});
+        document.addEventListener("DOMContentLoaded",function(){ obs.disconnect(); mount(); });
+        return;
+      }
+      if(document.querySelector(".video-modal.active")){ unlock(); return; }
+      if(document.getElementById("xu-intro")) return;
+      var el=document.createElement("div");
+      el.id="xu-intro";
+      el.setAttribute("aria-hidden","true");
+      el.innerHTML='<div class="xu-lockup"><svg class="xu-mark" viewBox="0 0 76 76" aria-hidden="true"><defs><linearGradient id="xuTile" x1="8" y1="68" x2="60" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B5698"/><stop offset="1" stop-color="#1C78BC"/></linearGradient></defs><rect x="8" y="16" width="48" height="48" rx="12" fill="url(#xuTile)"/><path class="xu-x" d="M22 30 L42 50" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path class="xu-x" d="M42 30 L22 50" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path class="xu-arrow" d="M50 28 L62 16 M54 16 H62 V24" fill="none" stroke="#FF8A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><img class="xu-word" src="/images/brand/xcelup-wordmark-color.svg" alt=""></div>';
+      document.body.appendChild(el);
+      var mark=el.querySelector(".xu-mark");
+      var strokes=el.querySelectorAll(".xu-x");
+      var arrow=el.querySelector(".xu-arrow");
+      var word=el.querySelector(".xu-word");
+      var last=0, t=0, started=0, born=performance.now();
+      function frame(now){
+        if(done) return;
+        if(!started){
+          if(last && (now-last)<40) started=1;
+          else if(now-born>700) started=1;
+          last=now;
+          if(!started){ raf=requestAnimationFrame(frame); return; }
+        }
+        var dt=now-last;
+        last=now;
+        if(dt>0) t+=dt;
+        var tile=ease(clamp(t/320));
+        var draw=clamp((t-260)/360);
+        var arr=ease(clamp((t-580)/340));
+        var wd=clamp((t-880)/280);
+        mark.style.opacity=String(tile);
+        mark.style.transform="scale("+(0.92+0.08*tile)+")";
+        for(var i=0;i<strokes.length;i++) strokes[i].style.strokeDashoffset=String(42*(1-draw));
+        arrow.style.opacity=String(arr);
+        arrow.style.transform="translate("+(-7*(1-arr))+"px,"+(8*(1-arr))+"px)";
+        word.style.opacity=String(wd);
+        if(t<1280){ raf=requestAnimationFrame(frame); return; }
+        finish(false);
+      }
+      frame(performance.now());
+    }
+    function skip(e){
+      if(done) return;
+      if(e.type==="keydown" && (e.key==="Shift"||e.key==="Control"||e.key==="Alt"||e.key==="Meta")) return;
+      finish(true);
+    }
+    mount();
+    addEventListener("pointerdown", skip, true);
+    addEventListener("keydown", skip, true);
+    addEventListener("touchstart", skip, {capture:true, passive:true});
+  })();
+  </script>
+
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -99,9 +188,6 @@ a{text-decoration:none;color:inherit}
 .hero-bg-video{display:none}
 .hero-in{max-width:1200px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center;position:relative;z-index:1}
 .hero-left{animation:fu .8s var(--ease)}
-.play-btn{position:relative;background:var(--indigo);color:white;border:none;width:58px;height:58px;border-radius:50%;font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--s-lg);transition:transform .3s var(--ease),background .3s var(--ease);margin:4px auto 8px}
-.play-btn:hover{transform:scale(1.1);background:#063663}
-.play-btn:focus-visible{outline:3px solid #FF8A1F;outline-offset:3px}
 .h-badge{display:inline-flex;align-items:center;gap:8px;background:var(--es);color:var(--accent2);border:1px solid rgba(5,150,105,.15);padding:6px 16px;border-radius:100px;font-size:12px;font-weight:700;margin-bottom:28px}
 .h-title{font-family:'Outfit',sans-serif;font-size:52px;font-weight:400;line-height:1.08;letter-spacing:-1.5px;margin-bottom:24px}
 .h-title em{font-style:italic;color:var(--indigo)}
@@ -126,11 +212,11 @@ a{text-decoration:none;color:inherit}
 .hv-eng-nm{font-size:14px;font-weight:800;color:var(--indigo)}
 .hv-eng-d{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4}
 .hv-outs{display:flex;flex-direction:column;gap:8px}
-.hv-out{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);transition:all .3s var(--ease)}
-.hv-out:hover{border-color:var(--bh);transform:translateX(4px)}
-.hv-out-ico{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
-.hv-out-t{font-size:12px;font-weight:600;color:var(--dark)}
-.hv-out-s{font-size:10px;color:var(--muted);font-weight:500}
+.hv-out{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid var(--border);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
+.hv-out:hover{border-color:var(--bh)}
+.hv-out-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+.hv-out-t{font-size:13px;font-weight:700;color:var(--dark);line-height:1.25}
+.hv-out-s{font-size:12px;color:var(--sub);font-weight:500;line-height:1.4;margin-top:2px}
 
 /* ═══ COST STRIP ═══ */
 .cost-strip{background:var(--dark);color:var(--card);border-bottom:1px solid var(--border)}
@@ -617,13 +703,17 @@ a{text-decoration:none;color:inherit}
             <div class="h-acts">
                 <a href="/contact" class="btn-l"><i class="fas fa-calendar-alt"></i> Book a Demo</a>
                 <a href="/contact" class="btn-o">See XcelUP on Your Content</a>
+                <button class="h-watch" id="playVideoBtn" type="button" aria-label="Watch how it works, 5 min" aria-haspopup="dialog" aria-controls="videoModal">
+                    <span class="h-watch-ico" aria-hidden="true"><i class="fas fa-play"></i></span>
+                    <span class="h-watch-label">Watch how it works</span>
+                    <span class="h-watch-dur">5 min</span>
+                </button>
             </div>
             <div class="h-trust">
                 <span><i class="fas fa-lock"></i> Enterprise-grade security</span>
                 <span><i class="fas fa-globe"></i> 18 languages</span>
                 <span><i class="fas fa-clock"></i> Live in hours, not months</span>
             </div>
-            <button class="play-btn" id="playVideoBtn" type="button" aria-label="Play the XcelUP conversation video" aria-haspopup="dialog" aria-controls="videoModal"><i class="fas fa-play" aria-hidden="true"></i></button>
         </div>
         <div class="hv">
             <div style="margin-bottom:16px"><div class="hv-lbl" style="color:var(--muted);">Your Knowledge</div>
@@ -640,9 +730,9 @@ a{text-decoration:none;color:inherit}
             <div class="hv-con"><i class="fas fa-chevron-down"></i></div>
             <div><div class="hv-lbl" style="color:var(--accent2);">Business Outcomes</div>
             <div class="hv-outs">
-                <div class="hv-out"><div class="hv-out-ico" style="background:var(--es);color:var(--accent2)"><i class="fas fa-user-clock"></i></div><div><div class="hv-out-t">New Hires Productive Faster</div><div class="hv-out-s">Give employees trusted answers and guided learning from day one.</div></div></div>
-                <div class="hv-out"><div class="hv-out-ico" style="background:var(--as);color:var(--accent)"><i class="fas fa-route"></i></div><div><div class="hv-out-t">Training Tied to Business Priorities</div><div class="hv-out-s">Turn company goals into role-based development.</div></div></div>
-                <div class="hv-out"><div class="hv-out-ico" style="background:var(--is);color:var(--indigo)"><i class="fas fa-chart-line"></i></div><div><div class="hv-out-t">Readiness Leaders Can See</div><div class="hv-out-s">Spot capability gaps, progress, and readiness across teams.</div></div></div>
+                <div class="hv-out"><div class="hv-out-ico"><i class="fas fa-bolt" aria-hidden="true"></i></div><div class="hv-out-copy"><div class="hv-out-t">Faster Time-to-Value</div><div class="hv-out-s">Teams adopt new tools, processes, and advancements in days, not quarters.</div></div></div>
+                <div class="hv-out"><div class="hv-out-ico"><i class="fas fa-comment-dots" aria-hidden="true"></i></div><div class="hv-out-copy"><div class="hv-out-t">Answers Without Waiting on Experts</div><div class="hv-out-s">Plain-language answers from your own knowledge, with less reliance on SMEs and trainers.</div></div></div>
+                <div class="hv-out"><div class="hv-out-ico"><i class="fas fa-user-check" aria-hidden="true"></i></div><div class="hv-out-copy"><div class="hv-out-t">New Hires Productive Sooner</div><div class="hv-out-s">Personalized learning paths from day one.</div></div></div>
             </div></div>
         </div>
     </div>
