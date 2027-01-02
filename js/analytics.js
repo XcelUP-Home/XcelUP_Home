@@ -14,10 +14,6 @@
     "IS", "LI", "NO",
     "GB", "CH"
   ];
-  var CONSENT_REGION_SET = {};
-  for (var i = 0; i < CONSENT_REGIONS.length; i++) {
-    CONSENT_REGION_SET[CONSENT_REGIONS[i]] = true;
-  }
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
@@ -288,6 +284,8 @@
         tz === "Atlantic/Faroe" ||
         tz === "Atlantic/Madeira" ||
         tz === "Atlantic/Azores" ||
+        tz === "Atlantic/Jan_Mayen" ||
+        tz === "Arctic/Longyearbyen" ||
         tz === "Asia/Nicosia" ||
         tz === "Asia/Famagusta"
       ) {
@@ -296,45 +294,6 @@
       return false;
     } catch (e) {
       return null;
-    }
-  }
-
-  function countryNeedsConsent(code) {
-    if (!code) return null;
-    return !!CONSENT_REGION_SET[String(code).toUpperCase()];
-  }
-
-  function lookupCountry(done) {
-    var finished = false;
-    function finish(code) {
-      if (finished) return;
-      finished = true;
-      done(code);
-    }
-    try {
-      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      var timer = setTimeout(function () {
-        if (ctrl) ctrl.abort();
-        finish(null);
-      }, 2500);
-      fetch("https://get.geojs.io/v1/ip/country", {
-        cache: "no-store",
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (res) {
-          return res.ok ? res.text() : "";
-        })
-        .then(function (text) {
-          clearTimeout(timer);
-          var code = (text || "").trim().toUpperCase();
-          finish(/^[A-Z]{2}$/.test(code) ? code : null);
-        })
-        .catch(function () {
-          clearTimeout(timer);
-          finish(null);
-        });
-    } catch (e) {
-      finish(null);
     }
   }
 
@@ -365,12 +324,9 @@
       afterIntro(showBanner);
       return;
     }
-    lookupCountry(function (code) {
-      var needed = countryNeedsConsent(code);
-      if (needed === null) needed = timezoneNeedsConsent();
-      if (needed === null) needed = true;
-      if (needed) afterIntro(showBanner);
-    });
+    var needed = timezoneNeedsConsent();
+    if (needed === null) needed = true;
+    if (needed) afterIntro(showBanner);
   }
 
   function bindPreferenceButtons() {
